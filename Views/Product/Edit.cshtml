@@ -1,0 +1,46 @@
+@model MuhammedAy1577.Models.Product
+
+@{
+    ViewData["Title"] = "Ürün Düzenle";
+}
+
+<div class="product-form-container">
+    <div class="form-card glass-panel">
+        <h2 class="form-title">Ürün Düzenle</h2>
+        <p class="form-subtitle">Ürün bilgilerini güncelleyin</p>
+
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="ProductId" />
+            <input type="hidden" asp-for="ImagePath" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="form-label">Ürün Adı</label>
+                <input asp-for="Name" class="form-control glass-input" required />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="form-label">Ürün Bilgileri</label>
+                <textarea asp-for="Description" class="form-control glass-input" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Stock" class="form-label">Stok Adedi</label>
+                <input asp-for="Stock" type="number" class="form-control glass-input" required />
+                <span asp-validation-for="Stock" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-4">
+                <label class="form-label">Ürün Fotoğrafı (Güncellemek için yeni dosya seçin)</label>
+                <input type="file" name="imageFile" class="form-control glass-input" accept="image/*" />
+                <img src="@Model.ImagePath" class="mt-2 rounded shadow-sm" style="width: 100px;" />
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-grow-1 btn-premium">Güncelle</button>
+                <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">İptal</a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,67 @@
+@model MuhammedAy1577.Models.Product
+
+@{
+    ViewData["Title"] = "Ürün Ekle";
+}
+
+<div class="product-form-container">
+    <div class="form-card glass-panel">
+        <h2 class="form-title">Yeni Ürün Ekle</h2>
+        <p class="form-subtitle">Ürün bilgilerini ve fotoğrafını giriniz</p>
+
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="form-label">Ürün Adı</label>
+                <input asp-for="Name" class="form-control glass-input" placeholder="Ürün adını giriniz" required />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="form-label">Ürün Bilgileri</label>
+                <textarea asp-for="Description" class="form-control glass-input" rows="3" placeholder="Ürün özelliklerini giriniz"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Stock" class="form-label">Stok Adedi</label>
+                <input asp-for="Stock" type="number" class="form-control glass-input" placeholder="Stok miktarı" required />
+                <span asp-validation-for="Stock" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-4">
+                <label class="form-label">Ürün Fotoğrafı (Zorunlu)</label>
+                <input type="file" name="imageFile" class="form-control glass-input" accept="image/*" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-premium">Ürünü Kaydet</button>
+        </form>
+    </div>
+</div>
+
+<style>
+.product-form-container {
+    padding: 3rem 0;
+    display: flex;
+    justify-content: center;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 600px;
+    padding: 3rem;
+    border-radius: 24px;
+    background: rgba(15, 23, 42, 0.05);
+}
+
+.form-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #1e293b;
+}
+
+.form-subtitle {
+    color: #64748b;
+    margin-bottom: 2rem;
+}
+</style>
